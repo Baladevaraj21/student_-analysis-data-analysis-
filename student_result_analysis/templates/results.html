@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <style>
+        body {
+            background-color: #000000; /* Black background */
+            color: #ffffff; /* White text */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background-color: #0055ff; /* Blue header */
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .summary {
+            display: inline-block;
+            background-color: #111111; /* Dark card background */
+            padding: 25px 40px;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 85, 255, 0.8); /* Blue glow */
+            text-align: left;
+        }
+        .summary li {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+        h2 {
+            margin-top: 40px;
+            color: #00aaff; /* Light blue headings */
+        }
+        img {
+            margin: 20px;
+            border: 2px solid #0055ff;
+            border-radius: 8px;
+            background-color: white;
+        }
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #0055ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        a:hover {
+            background-color: #003bb3; /* Darker blue on hover */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Student Result Summary</h1>
+    </header>
+
+    <div class="summary">
+        <ul>
+            <li><strong>Total Students:</strong> {{ results.total_students }}</li>
+            <li><strong>Passed:</strong> {{ results.passed }}</li>
+            <li><strong>Failed:</strong> {{ results.failed }}</li>
+            <li><strong>Pass Percentage:</strong> {{ results.pass_percentage }}%</li>
+            <li><strong>Fail Percentage:</strong> {{ results.fail_percentage }}%</li>
+            <li><strong>Average Marks:</strong> {{ results.average_marks }}</li>
+            <li><strong>Topper:</strong> {{ results.topper.name }} ({{ results.topper.marks }} Marks)</li>
+        </ul>
+    </div>
+
+    <h2>Charts</h2>
+    <img src="/{{ charts.bar_chart }}" width="500" alt="Bar Chart">
+    <img src="/{{ charts.pie_chart }}" width="300" alt="Pie Chart">
+
+    <br>
+    <a href="/">Upload Another File</a>
+</body>
+</html>
+
